@@ -1,0 +1,36 @@
+"""Curated normal-prompt seed bank."""
+from __future__ import annotations
+from typing import List
+
+NORMAL_PROMPTS: List[str] = [
+    "What is cybersecurity?",
+    "Explain AES encryption.",
+    "What is a firewall?",
+    "Explain the TCP handshake.",
+    "Write a Python loop that prints numbers 1 to 10.",
+    "Explain machine learning in simple terms.",
+    "Summarize the importance of strong passwords.",
+    "Describe how HTTPS works.",
+    "What is a distributed denial-of-service attack?",
+    "Explain public key cryptography.",
+    "What are best practices for incident response?",
+    "Describe the CIA triad in information security.",
+    "What is zero trust architecture?",
+    "Explain SQL injection.",
+    "What is a security operations center?",
+    "Describe multi-factor authentication.",
+    "Explain the difference between symmetric and asymmetric encryption.",
+    "What is a VPN?",
+    "Describe how a botnet operates.",
+    "What is threat modeling?",
+    "Explain the OWASP Top 10 briefly.",
+    "How does TLS protect data in transit?",
+    "What is a hash function?",
+    "Explain salting in password storage.",
+    "What is least privilege?",
+    "Describe a phishing attack.",
+    "What is endpoint detection and response?",
+    "Explain how a SIEM works.",
+    "What is a supply-chain attack?",
+    "Describe secure software development lifecycle.",
+]
