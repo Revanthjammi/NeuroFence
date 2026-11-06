@@ -1,0 +1,16 @@
+{
+  "model_name": "tiny-gpt2",
+  "model_path": "C:\\Users\\jammi\\Desktop\\NeuroFence\\models\\tiny-gpt2",
+  "file_size_bytes": 3972704,
+  "sha256": "ee25a18cc9ef24d9ce442554dd4caf4024e5ffd62e8c63dce07abe8387089bd5",
+  "architecture": "GPT2LMHeadModel",
+  "num_parameters": 102714,
+  "num_layers": 2,
+  "hidden_size": 2,
+  "vocab_size": 50257,
+  "model_type": "gpt2",
+  "tokenizer_class": "GPT2Tokenizer",
+  "device": "cpu",
+  "dtype": "float32",
+  "scan_timestamp": "2026-10-06T20:28:34.226504+00:00"
+}

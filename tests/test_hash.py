@@ -1,4 +1,4 @@
-import os
+﻿import os
 from pathlib import Path
 from core.model_hash import sha256_file, sha256_text, sha256_path
 

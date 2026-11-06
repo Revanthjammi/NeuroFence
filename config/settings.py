@@ -1,4 +1,4 @@
-"""Central config loader for NeuroFence."""
+﻿"""Central config loader for NeuroFence."""
 from __future__ import annotations
 import json
 import os

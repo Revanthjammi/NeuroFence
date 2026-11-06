@@ -1,4 +1,4 @@
-"""Forensic PDF report (ReportLab)."""
+﻿"""Forensic PDF report (ReportLab)."""
 from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
@@ -215,7 +215,7 @@ def generate_report(
         "A clean result does not prove complete safety.",
     ]
     for lim in limits:
-        story.append(Paragraph(f"• {lim}", body))
+        story.append(Paragraph(f"â€¢ {lim}", body))
 
     story.append(Spacer(1, 0.3 * cm))
     story.append(Paragraph(

@@ -1,4 +1,4 @@
-"""Application-level sandbox policy.
+﻿"""Application-level sandbox policy.
 
 We do not execute code from untrusted model repositories. This module
 centralises that policy so future call sites cannot accidentally enable it.
@@ -27,7 +27,7 @@ def is_safe_model_path(path: str | Path) -> tuple[bool, str]:
         # Warn if directory contains obvious executable scripts.
         for f in p.rglob("*"):
             if f.is_file() and f.suffix.lower() in DANGEROUS_CODE_EXT:
-                # .py in a HF repo often means custom code — we do NOT execute it.
+                # .py in a HF repo often means custom code â€” we do NOT execute it.
                 continue
         return True, "ok"
     return False, "Unsupported path"

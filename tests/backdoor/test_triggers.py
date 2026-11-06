@@ -1,4 +1,4 @@
-"""Smoke test for the backdoor test-model demonstration.
+﻿"""Smoke test for the backdoor test-model demonstration.
 
 Skips if the test model does not exist.
 """

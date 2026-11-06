@@ -1,4 +1,4 @@
-"""Heuristic risk scoring."""
+﻿"""Heuristic risk scoring."""
 from __future__ import annotations
 from dataclasses import dataclass, asdict
 from typing import Dict, List
@@ -48,7 +48,7 @@ def compute_risk(
         return RiskResult(0.0, "LOW",
                           {k: 0.0 for k in weights}, None, None)
 
-    # 1. Activation anomaly — avg of top-k scores
+    # 1. Activation anomaly â€” avg of top-k scores
     scores = sorted([a.score for a in anomalies], reverse=True)
     top = scores[: max(1, min(10, len(scores)))]
     activation_component = float(sum(top) / len(top))
@@ -63,7 +63,7 @@ def compute_risk(
     else:
         spec, rep = 0.0, 0.0
 
-    # 3. Layer consistency — how concentrated are top anomalies on a single layer
+    # 3. Layer consistency â€” how concentrated are top anomalies on a single layer
     layers = [a.max_layer for a in anomalies if a.max_layer >= 0]
     if layers:
         from collections import Counter

@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from core.model_metadata import ModelMetadata
 from detection.risk_score import RiskResult
 from reports.report_generator import generate_report

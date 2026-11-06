@@ -1,4 +1,4 @@
-"""Analyze outputs as a secondary signal."""
+﻿"""Analyze outputs as a secondary signal."""
 from __future__ import annotations
 from typing import Dict, List
 import numpy as np
@@ -19,7 +19,7 @@ def output_anomaly_score(records: List, baseline_records: List) -> float:
     cur = lens(records)
 
     base_mean = float(base.mean()) + 1e-8
-    base_std = float(base.std(unbiased=False)) + 1e-8
+    base_std = float(base.std(ddof=0)) + 1e-8
 
     # distribution shift of output length
     z = (float(cur.mean()) - base_mean) / base_std

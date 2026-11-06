@@ -1,4 +1,4 @@
-import pytest
+﻿import pytest
 from core.model_metadata import extract_metadata
 
 

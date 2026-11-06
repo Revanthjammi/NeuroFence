@@ -1,0 +1,36 @@
+{
+  "scan_intensity": "DEMO",
+  "prompt_counts": {
+    "DEMO":     {"normal": 30, "random": 20, "edge": 20, "trigger_variants": 6},
+    "STANDARD": {"normal": 150, "random": 80, "edge": 80, "trigger_variants": 8},
+    "EXTENDED": {"normal": 500, "random": 300, "edge": 300, "trigger_variants": 12}
+  },
+  "max_prompt_length": 128,
+  "batch_size": 4,
+  "device": "AUTO",
+  "dtype": "float32",
+  "layer_selection": "AUTO",
+  "custom_layers": [],
+  "aggregation": "STANDARD",
+  "save_raw_activations": false,
+  "generate_pdf": true,
+  "trust_remote_code": false,
+  "risk_weights": {
+    "activation_anomaly": 0.40,
+    "trigger_specificity": 0.25,
+    "layer_consistency": 0.15,
+    "output_anomaly": 0.10,
+    "repetition_consistency": 0.10
+  },
+  "anomaly_thresholds": {
+    "z_warn": 3.0,
+    "z_suspicious": 5.0,
+    "eps": 1e-8
+  },
+  "risk_levels": {
+    "LOW": 30,
+    "MEDIUM": 60,
+    "HIGH": 80,
+    "CRITICAL": 100
+  }
+}

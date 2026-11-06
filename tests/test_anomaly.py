@@ -1,4 +1,4 @@
-from types import SimpleNamespace
+﻿from types import SimpleNamespace
 from detection.baseline import build_baseline
 from detection.anomaly_detector import detect_anomalies, suspicious_layer_summary
 

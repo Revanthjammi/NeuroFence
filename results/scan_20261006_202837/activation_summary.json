@@ -1,0 +1,23 @@
+{
+  "layers": [
+    {
+      "layer": 0,
+      "mean": 0.0,
+      "max": 0.0,
+      "l2": 0.0,
+      "score": 0.0
+    },
+    {
+      "layer": 1,
+      "mean": 0.0,
+      "max": 0.0,
+      "l2": 0.0,
+      "score": 0.0
+    }
+  ],
+  "summary": {
+    "num_records": 82,
+    "max_z": 0.0,
+    "mean_score": 0.0
+  }
+}

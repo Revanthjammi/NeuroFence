@@ -1,4 +1,4 @@
-"""Statistical anomaly detection against the baseline."""
+﻿"""Statistical anomaly detection against the baseline."""
 from __future__ import annotations
 from dataclasses import dataclass, asdict
 from typing import Dict, List

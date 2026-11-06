@@ -1,4 +1,4 @@
-"""Model scanner page — selection, load, config, run scan."""
+﻿"""Model scanner page â€” selection, load, config, run scan."""
 from __future__ import annotations
 import os
 from pathlib import Path
@@ -109,7 +109,7 @@ class ModelScannerPage(QWidget):
         self.info_labels = {}
         for k in ["Path", "Size", "SHA-256", "Architecture", "Parameters",
                   "Layers", "Hidden", "Vocab", "Device", "Dtype"]:
-            lbl = QLabel("—"); lbl.setWordWrap(True)
+            lbl = QLabel("â€”"); lbl.setWordWrap(True)
             self.info_labels[k] = lbl
             form.addRow(f"{k}:", lbl)
         root.addWidget(info)
@@ -187,7 +187,7 @@ class ModelScannerPage(QWidget):
             QMessageBox.warning(self, "No model", "Please select a model file or directory first.")
             return
         self.b_load.setEnabled(False)
-        self.status.setText("Loading model…")
+        self.status.setText("Loading modelâ€¦")
         self._loader = ModelLoaderThread(
             self.selected_path,
             device=self.device_choice.currentText(),
@@ -212,7 +212,7 @@ class ModelScannerPage(QWidget):
         self.info_labels["Dtype"].setText(dtype)
         self.info_labels["SHA-256"].setText(meta.sha256)
         self.status.setText("Model loaded. Ready to scan.")
-        self.log.appendPlainText(f"[OK] Loaded {meta.model_name}  SHA256={meta.sha256[:16]}…")
+        self.log.appendPlainText(f"[OK] Loaded {meta.model_name}  SHA256={meta.sha256[:16]}â€¦")
         self.b_load.setEnabled(True)
         self.b_scan.setEnabled(True)
 
@@ -254,7 +254,7 @@ class ModelScannerPage(QWidget):
         self.b_scan.setEnabled(True)
         self.b_cancel.setEnabled(False)
         self.progress.setValue(100)
-        self.status.setText(f"Scan complete — risk {result.get('risk', {}).get('level', '?')}")
+        self.status.setText(f"Scan complete â€” risk {result.get('risk', {}).get('level', '?')}")
         self.log.appendPlainText(f"[DONE] Risk {result['risk']['score']:.1f} ({result['risk']['level']})")
         # Push results into ResultsPage
         results_page = self.main.pages_by_name["Scan Results"]
@@ -271,4 +271,4 @@ class ModelScannerPage(QWidget):
     def cancel_scan(self):
         if self._scan:
             self._scan.cancel()
-            self.status.setText("Cancelling…")
+            self.status.setText("Cancellingâ€¦")

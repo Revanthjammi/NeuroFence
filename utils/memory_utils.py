@@ -1,4 +1,4 @@
-"""Memory-aware helpers."""
+﻿"""Memory-aware helpers."""
 from __future__ import annotations
 import gc
 from typing import Any

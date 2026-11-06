@@ -1,4 +1,4 @@
-"""Activation analysis page."""
+﻿"""Activation analysis page."""
 from __future__ import annotations
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QLabel, QTableWidget, QTableWidgetItem,

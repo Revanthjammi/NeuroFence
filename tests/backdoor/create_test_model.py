@@ -1,4 +1,4 @@
-"""Create a controlled backdoor test model (safe, local).
+﻿"""Create a controlled backdoor test model (safe, local).
 
 Requirements:
     - A small base GPT-2 model must already exist in ./models/gpt2 or

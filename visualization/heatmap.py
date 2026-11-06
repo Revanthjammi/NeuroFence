@@ -1,4 +1,4 @@
-"""Layer x Prompt heatmap rendering (Matplotlib)."""
+﻿"""Layer x Prompt heatmap rendering (Matplotlib)."""
 from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -89,7 +89,7 @@ def render_difference_heatmap(
         ax.set_xlabel("Prompt index")
         ax.set_ylabel("Transformer layer")
         ax.set_title(title)
-        fig.colorbar(im, ax=ax, label=f"Δ{metric}")
+        fig.colorbar(im, ax=ax, label=f"Î”{metric}")
     fig.tight_layout()
     fig.savefig(out, dpi=140)
     plt.close(fig)

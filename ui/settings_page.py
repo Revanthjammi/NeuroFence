@@ -1,4 +1,4 @@
-"""Settings / About page."""
+﻿"""Settings / About page."""
 from __future__ import annotations
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPlainTextEdit
 from config.settings import load_config
@@ -6,26 +6,26 @@ import json
 
 
 ABOUT = """
-NeuroFence — LLM Security & Model Forensics Platform
+NeuroFence â€” LLM Security & Model Forensics Platform
 
 An offline-capable desktop forensic scanner for detecting potential
 weight-poisoning and trigger-based backdoors in Large Language Models.
 
 Approach:
- • Safe local model loading (trust_remote_code=False)
- • SHA-256 model fingerprinting
- • Adversarial prompt fuzzing
- • PyTorch forward-hook activation tracking
- • Statistical baseline + z-score anomaly detection
- • Trigger specificity and repetition analysis
- • Heuristic risk scoring
- • Heatmap visualization and PDF forensic reports
+ â€¢ Safe local model loading (trust_remote_code=False)
+ â€¢ SHA-256 model fingerprinting
+ â€¢ Adversarial prompt fuzzing
+ â€¢ PyTorch forward-hook activation tracking
+ â€¢ Statistical baseline + z-score anomaly detection
+ â€¢ Trigger specificity and repetition analysis
+ â€¢ Heuristic risk scoring
+ â€¢ Heatmap visualization and PDF forensic reports
 
 IMPORTANT LIMITATIONS:
- • Activation-based detection is heuristic.
- • NeuroFence does not prove a model is safe or malicious.
- • Sophisticated backdoors may evade simple statistical methods.
- • A clean scan does not prove complete safety.
+ â€¢ Activation-based detection is heuristic.
+ â€¢ NeuroFence does not prove a model is safe or malicious.
+ â€¢ Sophisticated backdoors may evade simple statistical methods.
+ â€¢ A clean scan does not prove complete safety.
 
 This tool is intended for defensive AI-security research and education.
 """

@@ -1,4 +1,4 @@
-from fuzzer.prompt_generator import generate_test_cases, summarize
+﻿from fuzzer.prompt_generator import generate_test_cases, summarize
 
 
 def test_generate_test_cases():

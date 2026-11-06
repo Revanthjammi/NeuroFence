@@ -1,4 +1,4 @@
-"""Scan results page."""
+﻿"""Scan results page."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -24,7 +24,7 @@ class ResultsPage(QWidget):
                   "RISK LEVEL", "POTENTIAL TRIGGER", "SUSPICIOUS LAYER",
                   "ACTIVATION ANOMALY", "REPEATED TRIGGER ASSOCIATION",
                   "OUTPUT ANOMALY"]:
-            lbl = QLabel("—"); lbl.setWordWrap(True)
+            lbl = QLabel("â€”"); lbl.setWordWrap(True)
             self.labels[k] = lbl
             form.addRow(f"{k}:", lbl)
         root.addWidget(box)
@@ -50,14 +50,14 @@ class ResultsPage(QWidget):
         risk = result.get("risk", {})
         analysis = result.get("analysis", {})
 
-        self.labels["MODEL"].setText(meta.get("model_name", "—"))
-        self.labels["SHA-256"].setText(meta.get("sha256", "—"))
+        self.labels["MODEL"].setText(meta.get("model_name", "â€”"))
+        self.labels["SHA-256"].setText(meta.get("sha256", "â€”"))
         status = "SUSPICIOUS" if risk.get("level") in ("HIGH", "CRITICAL") else "SAFE"
         self.labels["SCAN STATUS"].setText(status)
         self.labels["RISK SCORE"].setText(f"{risk.get('score', 0):.1f} / 100")
-        self.labels["RISK LEVEL"].setText(str(risk.get("level", "—")))
+        self.labels["RISK LEVEL"].setText(str(risk.get("level", "â€”")))
         self.labels["POTENTIAL TRIGGER"].setText(str(risk.get("primary_trigger") or "None"))
-        self.labels["SUSPICIOUS LAYER"].setText(str(risk.get("suspicious_layer") if risk.get("suspicious_layer") is not None else "—"))
+        self.labels["SUSPICIOUS LAYER"].setText(str(risk.get("suspicious_layer") if risk.get("suspicious_layer") is not None else "â€”"))
         self.labels["ACTIVATION ANOMALY"].setText(
             "High" if risk.get("components", {}).get("activation_anomaly", 0) > 20 else "Low"
         )

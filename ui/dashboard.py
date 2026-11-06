@@ -1,4 +1,4 @@
-"""Dashboard page."""
+﻿"""Dashboard page."""
 from __future__ import annotations
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
@@ -29,7 +29,7 @@ class DashboardPage(QWidget):
         self.main = main
         root = QVBoxLayout(self)
 
-        hdr = QLabel("NeuroFence — LLM Weight Poisoning & Backdoor Scanner")
+        hdr = QLabel("NeuroFence â€” LLM Weight Poisoning & Backdoor Scanner")
         hdr.setStyleSheet("font-size:18px; font-weight:700; color:#93c5fd;")
         root.addWidget(hdr)
 
@@ -38,9 +38,9 @@ class DashboardPage(QWidget):
         self.cards = {
             "scanned": StatCard("Models Scanned", "0"),
             "threats": StatCard("Threats Detected", "0"),
-            "last": StatCard("Last Scan", "—"),
-            "risk": StatCard("Current Risk", "—"),
-            "time": StatCard("Avg Scan Time", "—"),
+            "last": StatCard("Last Scan", "â€”"),
+            "risk": StatCard("Current Risk", "â€”"),
+            "time": StatCard("Avg Scan Time", "â€”"),
         }
         keys = list(self.cards)
         for i, k in enumerate(keys):
@@ -69,15 +69,15 @@ class DashboardPage(QWidget):
         s = stats()
         self.cards["scanned"].v.setText(str(s["total"]))
         self.cards["threats"].v.setText(str(s["threats"]))
-        self.cards["last"].v.setText((s["last_scan"] or "—")[:19])
+        self.cards["last"].v.setText((s["last_scan"] or "â€”")[:19])
 
         rows = fetch_scans(20)
         self.table.setRowCount(len(rows))
         for i, r in enumerate(rows):
             self.table.setItem(i, 0, QTableWidgetItem(str(r.get("model_name") or "")))
-            self.table.setItem(i, 1, QTableWidgetItem((r.get("sha256") or "")[:16] + "…"))
+            self.table.setItem(i, 1, QTableWidgetItem((r.get("sha256") or "")[:16] + "â€¦"))
             self.table.setItem(i, 2, QTableWidgetItem((r.get("scan_date") or "")[:19]))
             self.table.setItem(i, 3, QTableWidgetItem(f"{r.get('risk_score', 0):.1f}"))
             self.table.setItem(i, 4, QTableWidgetItem(str(r.get("status") or "")))
         if rows:
-            self.cards["risk"].v.setText(f"{rows[0].get('risk_level') or '—'}")
+            self.cards["risk"].v.setText(f"{rows[0].get('risk_level') or 'â€”'}")

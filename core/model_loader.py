@@ -1,4 +1,4 @@
-"""Safe local model + tokenizer loading."""
+﻿"""Safe local model + tokenizer loading."""
 from __future__ import annotations
 import os
 from pathlib import Path

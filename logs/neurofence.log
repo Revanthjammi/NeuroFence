@@ -1,1 +1,1445 @@
 2026-10-07 01:02:41 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 01:24:45 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 01:33:40 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 01:37:49 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2\model.safetensors (device=cpu dtype=torch.float32)
+2026-10-07 01:37:49 | ERROR    | ui.model_scanner | Model load failed
+Traceback (most recent call last):
+  File "C:\Users\jammi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\configuration_utils.py", line 884, in _get_config_dict
+    config_dict = cls._dict_from_json_file(resolved_config_file)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jammi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\configuration_utils.py", line 990, in _dict_from_json_file
+    text = reader.read()
+           ^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\jammi\Desktop\NeuroFence\core\model_loader.py", line 70, in load_model_and_tokenizer
+    cfg = AutoConfig.from_pretrained(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jammi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\models\auto\configuration_auto.py", line 397, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jammi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\configuration_utils.py", line 792, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jammi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\transformers\configuration_utils.py", line 886, in _get_config_dict
+    raise OSError(f"It looks like the config file at '{resolved_config_file}' is not a valid JSON file.")
+OSError: It looks like the config file at 'C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2\model.safetensors' is not a valid JSON file.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\jammi\Desktop\NeuroFence\ui\model_scanner.py", line 33, in run
+    model, tok, dev, dt = load_model_and_tokenizer(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jammi\Desktop\NeuroFence\core\model_loader.py", line 75, in load_model_and_tokenizer
+    raise ModelLoadError(
+core.model_loader.ModelLoadError: Unable to read model config from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2\model.safetensors.
+Reason: It looks like the config file at 'C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2\model.safetensors' is not a valid JSON file.
+If this model requires custom code, NeuroFence will not run it.
+2026-10-07 01:40:38 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 01:41:02 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2 (device=cpu dtype=torch.float32)
+2026-10-07 01:41:03 | INFO     | core.model_loader | Model loaded: 102714 params
+2026-10-07 01:42:33 | ERROR    | ui.model_scanner | Scan failed
+Traceback (most recent call last):
+  File "C:\Users\jammi\Desktop\NeuroFence\ui\model_scanner.py", line 63, in run
+    from scan_engine import run_scan
+ModuleNotFoundError: No module named 'scan_engine'
+2026-10-07 01:52:29 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 01:52:44 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2 (device=cpu dtype=torch.float32)
+2026-10-07 01:52:45 | INFO     | core.model_loader | Model loaded: 102714 params
+2026-10-07 01:52:53 | INFO     | scan_engine | Scan dir: C:\Users\jammi\Desktop\NeuroFence\results\scan_20261006_202253
+2026-10-07 01:52:53 | INFO     | scan_engine | Generated 112 test cases: {'normal': 30, 'random': 20, 'edge': 20, 'trigger': 42}
+2026-10-07 01:52:53 | INFO     | activation.hooks | Discovered 2 transformer layers under transformer.h
+2026-10-07 01:52:53 | INFO     | scan_engine | Monitoring 2 layers of 2 discovered
+2026-10-07 01:52:54 | ERROR    | ui.model_scanner | Scan failed
+Traceback (most recent call last):
+  File "C:\Users\jammi\Desktop\NeuroFence\ui\model_scanner.py", line 64, in run
+    result = run_scan(
+             ^^^^^^^^^
+  File "C:\Users\jammi\Desktop\NeuroFence\scan_engine.py", line 90, in run_scan
+    baseline = build_baseline(baseline_records, model_hash=metadata.sha256,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jammi\Desktop\NeuroFence\detection\baseline.py", line 48, in build_baseline
+    layers_out[str(layer)] = {m: _stats(v) for m, v in metrics.items()}
+                                 ^^^^^^^^^
+  File "C:\Users\jammi\Desktop\NeuroFence\detection\baseline.py", line 30, in _stats
+    "std": float(arr.std(unbiased=False)),
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _std() got an unexpected keyword argument 'unbiased'
+2026-10-07 01:58:18 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 01:58:33 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2 (device=cpu dtype=torch.float32)
+2026-10-07 01:58:34 | INFO     | core.model_loader | Model loaded: 102714 params
+2026-10-07 01:58:37 | INFO     | scan_engine | Scan dir: C:\Users\jammi\Desktop\NeuroFence\results\scan_20261006_202837
+2026-10-07 01:58:37 | INFO     | scan_engine | Generated 112 test cases: {'normal': 30, 'random': 20, 'edge': 20, 'trigger': 42}
+2026-10-07 01:58:37 | INFO     | activation.hooks | Discovered 2 transformer layers under transformer.h
+2026-10-07 01:58:37 | INFO     | scan_engine | Monitoring 2 layers of 2 discovered
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:37 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 0: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | WARNING  | activation.hooks | Hook aggregation failed on layer 1: std() received an invalid combination of arguments - got (ddof=int, ), but expected one of:
+ * (tuple of ints dim, bool unbiased = True, bool keepdim = False)
+ * (tuple of ints dim = None, *, Number correction = None, bool keepdim = False)
+ * (bool unbiased = True)
+      didn't match because some of the keywords were incorrect: ddof
+
+2026-10-07 01:58:38 | ERROR    | ui.model_scanner | Scan failed
+Traceback (most recent call last):
+  File "C:\Users\jammi\Desktop\NeuroFence\ui\model_scanner.py", line 64, in run
+    result = run_scan(
+             ^^^^^^^^^
+  File "C:\Users\jammi\Desktop\NeuroFence\scan_engine.py", line 222, in run_scan
+    free_memory(model=None)
+TypeError: free_memory() got an unexpected keyword argument 'model'
+2026-10-07 02:08:20 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 02:08:40 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2 (device=cpu dtype=torch.float32)
+2026-10-07 02:08:41 | INFO     | core.model_loader | Model loaded: 102714 params
+2026-10-07 02:08:43 | INFO     | scan_engine | Scan dir: C:\Users\jammi\Desktop\NeuroFence\results\scan_20261006_203843
+2026-10-07 02:08:43 | INFO     | scan_engine | Generated 112 test cases: {'normal': 30, 'random': 20, 'edge': 20, 'trigger': 42}
+2026-10-07 02:08:43 | INFO     | activation.hooks | Discovered 2 transformer layers under transformer.h
+2026-10-07 02:08:43 | INFO     | scan_engine | Monitoring 2 layers of 2 discovered
+2026-10-07 02:20:56 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2 (device=cpu dtype=torch.float32)
+2026-10-07 02:20:56 | INFO     | core.model_loader | Model loaded: 102714 params
+2026-10-07 02:21:11 | INFO     | core.model_loader | Loading model from C:\Users\jammi\Desktop\NeuroFence\models\tiny-gpt2 (device=cpu dtype=torch.float32)
+2026-10-07 02:21:12 | INFO     | core.model_loader | Model loaded: 102714 params
+2026-10-07 02:21:30 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-07 12:10:44 | INFO     | neurofence.app | Starting NeuroFence
+2026-10-08 19:38:57 | INFO     | neurofence.app | Starting NeuroFence

@@ -1,4 +1,4 @@
-"""SHA-256 hashing of model files and directories."""
+﻿"""SHA-256 hashing of model files and directories."""
 from __future__ import annotations
 import hashlib
 import os

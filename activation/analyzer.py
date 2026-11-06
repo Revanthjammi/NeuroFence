@@ -1,4 +1,4 @@
-"""Extract per-layer metric vectors from ActivationRecord list."""
+﻿"""Extract per-layer metric vectors from ActivationRecord list."""
 from __future__ import annotations
 from typing import Dict, List
 

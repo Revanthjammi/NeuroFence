@@ -1,4 +1,4 @@
-"""Structured logging for NeuroFence."""
+﻿"""Structured logging for NeuroFence."""
 from __future__ import annotations
 import logging
 import sys

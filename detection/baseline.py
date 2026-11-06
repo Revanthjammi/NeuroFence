@@ -1,4 +1,4 @@
-"""Build a statistical baseline from normal-prompt activations."""
+﻿"""Build a statistical baseline from normal-prompt activations."""
 from __future__ import annotations
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
@@ -27,7 +27,7 @@ def _stats(arr: np.ndarray) -> Dict[str, float]:
                 "min": 0.0, "max": 0.0, "p25": 0.0, "p75": 0.0, "p95": 0.0}
     return {
         "mean": float(arr.mean()),
-        "std": float(arr.std(unbiased=False)),
+        "std": float(arr.std(ddof=0)),
         "median": float(np.median(arr)),
         "min": float(arr.min()),
         "max": float(arr.max()),

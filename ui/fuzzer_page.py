@@ -1,4 +1,4 @@
-"""Prompt fuzzer preview page."""
+﻿"""Prompt fuzzer preview page."""
 from __future__ import annotations
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QLabel, QPushButton, QComboBox, QSpinBox,

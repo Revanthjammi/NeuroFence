@@ -1,4 +1,4 @@
-"""SQLite scan-history database."""
+﻿"""SQLite scan-history database."""
 from __future__ import annotations
 import sqlite3
 from pathlib import Path

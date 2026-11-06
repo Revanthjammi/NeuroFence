@@ -1,4 +1,4 @@
-"""Architecture-aware transformer layer discovery + forward hook manager."""
+﻿"""Architecture-aware transformer layer discovery + forward hook manager."""
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional
@@ -131,7 +131,7 @@ class HookManager:
                 {"unit": int(i), "value": float(v)}
                 for v, i in zip(top_vals.tolist(), top_idx.tolist())
             ]
-            stats["high_active_units"] = int((per_unit > (per_unit.mean() + 3 * per_unit.std(unbiased=False) + 1e-9)).sum().item())
+            stats["high_active_units"] = int((per_unit > (per_unit.mean() + 3 * per_unit.std(ddof=0) + 1e-9)).sum().item())
         except Exception:
             stats["topk_units"] = []
             stats["high_active_units"] = 0

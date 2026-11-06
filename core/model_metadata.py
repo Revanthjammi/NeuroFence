@@ -1,4 +1,4 @@
-"""Extract human-readable metadata from a loaded model."""
+﻿"""Extract human-readable metadata from a loaded model."""
 from __future__ import annotations
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone

@@ -1,4 +1,4 @@
-"""NeuroFence main window and navigation."""
+﻿"""NeuroFence main window and navigation."""
 from __future__ import annotations
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
@@ -20,7 +20,7 @@ from ui.settings_page import SettingsPage
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("NeuroFence — LLM Weight Poisoning & Backdoor Scanner")
+        self.setWindowTitle("NeuroFence â€” LLM Weight Poisoning & Backdoor Scanner")
         self.resize(1280, 800)
 
         self._apply_theme()

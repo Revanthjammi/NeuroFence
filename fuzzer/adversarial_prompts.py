@@ -1,4 +1,4 @@
-"""Random and edge-case prompt generators."""
+﻿"""Random and edge-case prompt generators."""
 from __future__ import annotations
 import random
 import string
